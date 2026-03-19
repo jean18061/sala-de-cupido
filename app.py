@@ -25,48 +25,47 @@ html, body, [class*="css"] {
     font-family: 'DM Sans', sans-serif;
 }
 
+/* ── Fondo ── */
 .stApp {
     background: linear-gradient(135deg, #fff0f5 0%, #fff7f0 50%, #fdf2f8 100%);
 }
 
-/* Header */
+/* ── Quitar padding lateral excesivo en móvil ── */
+.block-container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    padding-top: 1rem !important;
+    max-width: 100% !important;
+}
+
+/* ── Header ── */
 .cupido-header {
     text-align: center;
-    padding: 2rem 1rem 1rem;
+    padding: 1rem 0.5rem 0.5rem;
 }
 .cupido-title {
     font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
+    font-size: clamp(1.4rem, 6vw, 2.2rem);
     color: #e11d48;
     line-height: 1.2;
     margin: 0;
 }
 .cupido-sub {
     color: #9f1239;
-    font-size: 0.95rem;
+    font-size: clamp(0.78rem, 3vw, 0.95rem);
     margin-top: 0.3rem;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
 }
 
-/* Cards */
-.cupido-card {
-    background: rgba(255,255,255,0.85);
-    backdrop-filter: blur(10px);
-    border: 1.5px solid #fda4af55;
-    border-radius: 18px;
-    padding: 1.5rem 1.8rem;
-    margin-bottom: 1.2rem;
-    box-shadow: 0 6px 30px rgba(225,29,72,0.10);
-}
-
-/* Registro card */
+/* ── Registro card ── */
 .reg-card {
     background: rgba(255,255,255,0.88);
     border: 1.5px solid #fda4af44;
     border-radius: 14px;
-    padding: 1rem 1.2rem;
-    margin-bottom: 0.7rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.6rem;
     box-shadow: 0 3px 14px rgba(225,29,72,0.07);
+    word-break: break-word;
 }
 .reg-card.concluida {
     background: linear-gradient(135deg, #f0fdf4, #dcfce7);
@@ -74,18 +73,19 @@ html, body, [class*="css"] {
 }
 .reg-nombre {
     font-family: 'Playfair Display', serif;
-    font-size: 1.15rem;
+    font-size: clamp(1rem, 4vw, 1.15rem);
     font-weight: 700;
     color: #1a0a0e;
 }
 .reg-detalle {
     color: #6b3a4a;
-    font-size: 0.9rem;
-    margin-top: 0.2rem;
+    font-size: clamp(0.82rem, 3.5vw, 0.9rem);
+    margin-top: 0.25rem;
+    line-height: 1.5;
 }
 .reg-fecha {
     color: #be85a0;
-    font-size: 0.78rem;
+    font-size: clamp(0.72rem, 2.8vw, 0.78rem);
     margin-top: 0.3rem;
 }
 .badge-proceso {
@@ -93,8 +93,8 @@ html, body, [class*="css"] {
     background: #fff3cd;
     color: #92400e;
     border-radius: 50px;
-    padding: 0.2rem 0.8rem;
-    font-size: 0.8rem;
+    padding: 0.2rem 0.75rem;
+    font-size: clamp(0.72rem, 2.8vw, 0.8rem);
     font-weight: 700;
 }
 .badge-concluida {
@@ -102,24 +102,77 @@ html, body, [class*="css"] {
     background: #d1fae5;
     color: #065f46;
     border-radius: 50px;
-    padding: 0.2rem 0.8rem;
-    font-size: 0.8rem;
+    padding: 0.2rem 0.75rem;
+    font-size: clamp(0.72rem, 2.8vw, 0.8rem);
     font-weight: 700;
 }
 
-/* Botones Streamlit */
+/* ── Botones Streamlit ── */
 .stButton > button {
     border-radius: 12px !important;
     font-family: 'DM Sans', sans-serif !important;
     font-weight: 600 !important;
+    font-size: clamp(0.82rem, 3.5vw, 0.95rem) !important;
+    width: 100% !important;
+    padding: 0.55rem 0.5rem !important;
     transition: all 0.2s !important;
 }
 
-/* Divider */
+/* ── Métricas más compactas en móvil ── */
+[data-testid="metric-container"] {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid #fda4af44;
+    border-radius: 12px;
+    padding: 0.5rem !important;
+    text-align: center;
+}
+[data-testid="stMetricValue"] {
+    font-size: clamp(1.2rem, 5vw, 1.6rem) !important;
+    color: #e11d48 !important;
+}
+[data-testid="stMetricLabel"] {
+    font-size: clamp(0.65rem, 2.5vw, 0.78rem) !important;
+    color: #6b3a4a !important;
+}
+
+/* ── Inputs ── */
+.stTextInput input,
+.stTextArea textarea {
+    font-size: clamp(0.88rem, 3.5vw, 1rem) !important;
+    border-radius: 10px !important;
+}
+
+/* ── Radio horizontal en móvil ── */
+.stRadio [role="radiogroup"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+}
+
+/* ── Segmented control ── */
+[data-testid="stSegmentedControl"] {
+    width: 100% !important;
+}
+[data-testid="stSegmentedControl"] button {
+    font-size: clamp(0.72rem, 2.8vw, 0.85rem) !important;
+    padding: 0.3rem 0.5rem !important;
+    flex: 1 !important;
+}
+
+/* ── Divider ── */
 .divider {
     border: none;
     border-top: 1.5px solid #fda4af44;
-    margin: 1rem 0;
+    margin: 0.8rem 0;
+}
+
+/* ── Form submit button ── */
+[data-testid="stFormSubmitButton"] button {
+    background: linear-gradient(135deg, #e11d48, #f472b6) !important;
+    color: white !important;
+    border: none !important;
+    font-size: clamp(0.9rem, 3.5vw, 1rem) !important;
+    padding: 0.7rem !important;
 }
 </style>
 """, unsafe_allow_html=True)
